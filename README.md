@@ -4,7 +4,7 @@
 SkyWeather is a real-time sky & weather system for Unreal Engine 5 by Odin Studio.
 This repository hosts the free **Lite** trial build. (No source code here — downloads only.)
 
-▶ Video: https://youtu.be/<VIDEO_ID>
+▶ Video: https://youtu.be/Hjt6B0v14K4
 
 [**Download SkyWeather Lite 0.1.0 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest)
 
