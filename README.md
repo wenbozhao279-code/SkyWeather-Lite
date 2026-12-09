@@ -6,7 +6,7 @@ This repository hosts the free **Lite** trial build. (No source code here — do
 
 ▶ Video: https://youtu.be/<VIDEO_ID>
 
-[**Download SkyWeather Lite 0.1.0 (UE 5.9 / Win64)**](../../releases/latest)
+[**Download SkyWeather Lite 0.1.0 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest)
 
 > ⚠ **The editor UI is currently in Chinese.** This guide lists the English meaning of every menu item you need.
 > English UI is planned — open an issue or comment "English" under the video if you'd like it sooner.
@@ -28,7 +28,7 @@ Requirements: **Unreal Engine 5.9, Windows 64-bit**. Other engine versions are n
 
 ## Install
 
-1. Download the ZIP from [Releases](../../releases/latest) and extract it.
+1. Download the ZIP from [Releases](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest) and extract it.
 2. Copy the `SkyWeather` folder into your project's `Plugins` folder (create it if missing). **Keep the folder name `SkyWeather`** — content paths depend on it.
    If your project already has the full SkyWeather version, use a separate test project.
 3. Open the project → **Edit → Plugins**, search **SkyWeather Lite**, enable it, restart the editor.
@@ -62,12 +62,12 @@ Notes: custom sky spheres or lights in unloaded partitions must be handled manua
 ## License & contact
 
 Free to download and try. The demo environment shown in the video, *Downtown West* by PurePolygons (Fab), is **not** included.
-Questions and bug reports: open an [issue](../../issues).
+Questions and bug reports: open an [issue](https://github.com/wenbozhao279-code/SkyWeather-Lite/issues).
 
 ---
 
 ## 中文说明
 
 SkyWeather Lite 免费试用版（UE 5.9 / Win64）：动态昼夜、体积云，晴 / 多云 / 雾 / 雨。
-到 [Releases](../../releases/latest) 下载 ZIP，解压后把 `SkyWeather` 文件夹放进工程的 `Plugins` 目录，详细步骤见压缩包里的「试用指南」。
+到 [Releases](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest) 下载 ZIP，解压后把 `SkyWeather` 文件夹放进工程的 `Plugins` 目录，详细步骤见压缩包里的「试用指南」。
 国内用户也可以从 B 站视频置顶评论里的夸克 / 百度网盘下载。完整版：https://afdian.com/a/odinstudio
