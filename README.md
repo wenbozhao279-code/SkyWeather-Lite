@@ -6,23 +6,40 @@ This repository hosts the free **Lite** trial build. (No source code here — do
 
 ▶ Video: https://youtu.be/Hjt6B0v14K4
 
-[**Download SkyWeather Lite 0.1.0 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest)
+[**Download SkyWeather Lite 0.3 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest)
 
 > ⚠ **The editor UI is currently in Chinese.** This guide lists the English meaning of every menu item you need.
 > English UI is planned — open an issue or comment "English" under the video if you'd like it sooner.
 
 ## What's in Lite
 
-| | Lite 0.1 (free) | Full version |
+| | Lite 0.3 (free) | Full version |
 |---|---|---|
-| Dynamic day/night cycle | ✅ | ✅ |
-| Volumetric clouds | ✅ | ✅ |
-| Clear / Cloudy / Fog / Rain | ✅ | ✅ |
-| Heavy rain, thunderstorm, snow, blizzard, dust | — | ✅ |
-| Moon phases, stars, aurora | — | ✅ |
-| Wet surfaces, puddles, drips, snow cover, icicles, footprints | — | ✅ |
+| Dynamic day/night cycle, time preview in the editor | ✅ | ✅ |
+| Volumetric clouds | ✅ | ✅ (cloud evolution, cirrus, quality presets) |
+| Weather presets | Clear / Cloudy / Fog / Rain / Snow | 13 presets incl. light & heavy rain, thunderstorm, light snow, blizzard, dust — every value adjustable |
+| Smooth weather transitions | ✅ | ✅ (also keyframable in Sequencer) |
+| Sun path from date, latitude & longitude | — | ✅ |
+| Rain & snow particles around the camera | ✅ | ✅ |
+| Rain sound | one layer | light / medium / heavy layers, muffled indoors, plus wind, thunder and footstep sounds |
+| Lightning, thunderstorms, blowing snow, rain mist | — | ✅ |
+| Lens rain drops | — | ✅ |
+| Wet ground & snow cover, drying and melting afterwards | ✅ (add one material function by hand) | ✅ |
+| How surfaces get the effect | drag `MF_SW_BasicSurface` into each material | **one-click setup of the whole level** — landscape, static meshes and foliage, originals backed up |
+| Puddles, ripples, water running down slopes | — | ✅ |
+| Snow depth (cm), snow caps on objects, snow on trees | — | ✅ |
+| Slush, eave drips, icicles | — | ✅ |
+| Footprints & trails in snow, splashes & wet footprints in puddles | — | ✅ |
+| Moon phases, stars, light pollution, aurora | — | ✅ |
+| Wind on foliage (incl. common third-party foliage packs), physics wind, camera shake | — | ✅ |
+| Seasons & seasonal foliage, temperature-driven rain/snow | — | ✅ |
+| Screen frost, heat haze, breath fog, rainbow | — | ✅ |
 | Moving storms, tornado, local weather volumes | — | ✅ |
-| Seasonal foliage, one-click level setup | — | ✅ |
+| Blueprint | Set Time Of Day, Set Weather Type | full API + events (sunrise/sunset, rain/snow started, lightning, timed events…) |
+| `sw.*` console commands | — | ✅ |
+| Download size | ~38 MB | ~316 MB |
+
+Upgrade from inside the editor: **天气 (Weather) → 输入激活码升级正式版 (Enter activation code)**. Materials you hooked up by hand in Lite keep working after the upgrade.
 
 Requirements: **Unreal Engine 5.9, Windows 64-bit**. Other engine versions are not supported yet — tell us which one you use.
 
@@ -32,6 +49,11 @@ Requirements: **Unreal Engine 5.9, Windows 64-bit**. Other engine versions are n
 2. Copy the `SkyWeather` folder into your project's `Plugins` folder (create it if missing). **Keep the folder name `SkyWeather`** — content paths depend on it.
    If your project already has the full SkyWeather version, use a separate test project.
 3. Open the project → **Edit → Plugins**, search **SkyWeather Lite**, enable it, restart the editor.
+4. Enable **Project Settings → Rendering → Generate Mesh Distance Fields** and restart (needed for rain and snow).
+
+The package must match your engine's BuildId — use the ZIP built for your UE 5.9 install.
+
+**Upgrading from Lite 0.1.0:** 0.1.0 used a separate module. Back up your levels, run **恢复原天空并移除试用天气** in each level, check old Blueprint references, then remove the old plugin folder before installing 0.3.
 
 ## Quick start
 
@@ -40,18 +62,33 @@ A new **天气 (Weather)** menu appears in the level editor toolbar.
 | Menu item (Chinese) | Meaning |
 |---|---|
 | 添加天气系统到当前关卡 | Add the weather system to the current level |
-| 晴 / 多云 / 雾 / 雨 | Clear / Cloudy / Fog / Rain |
+| 晴 / 多云 / 雾 / 雨 / 雪 | Clear / Cloudy / Fog / Rain / Snow |
 | 恢复原天空并移除试用天气 | Restore the original sky and remove the trial weather |
+| 检查免费版更新 | Check for Lite updates |
+| 输入激活码升级正式版 | Enter an activation code to upgrade to the full version |
+| 保存并重启安装 | Save and restart to install a downloaded update |
 
 1. **天气 → 添加天气系统到当前关卡**. If the level already has a standard sun, sky light, atmosphere, volumetric clouds or height fog, a dialog asks to take over — click **是 (Yes)**. The original actors are only hidden, not deleted.
-2. Pick a preset from the **天气** menu. Press **Play** to see the day/night cycle and rain. During PIE the menu still works (5-second transition by default).
-3. Select the `SkyWeather Lite` actor; in **Details → SkyWeather Lite** you can set the time of day and how many real minutes one day lasts. To preview time passing in the editor, enable *editor time preview* and the viewport's *Realtime* mode.
+2. Pick a preset from the **天气** menu. Turn on the viewport's *Realtime* mode to watch the ground get wet or snowy; press **Play** to see rain streaks, snowflakes and rain sound following the camera. Switch back to Clear to watch it dry and the snow melt. The menu also works during Play.
+3. Select the **SkyWeather Lite 天气系统** actor. In **Details** you can set **Time Of Day**, **Day Cycle Minutes** (real minutes per in-game day), **Animate Time**, **Weather Type**, and **Animate In Editor** (let time flow in the editor viewport — also enable *Realtime*).
+
+### Wet ground and snow on your own materials
+
+Lite only affects surfaces you hook up yourself:
+
+1. Enable *Show Plugin Content* in the Content Browser, open **SkyWeather → Materials**, and drag **M_SW_ExampleGround** onto a plane or cube to try it.
+2. For your own material: drag **MF_SW_BasicSurface** into the graph after the final blend, connect your Base Color and Roughness into it, and plug its outputs back in. Leave Normal and other pins as they are.
+3. Layered landscape materials: insert it after the layers are blended. Material Attributes: break out the two attributes, then write them back with *Set Material Attributes*.
+
+These connections keep working after upgrading to the full version (which can set up a whole level in one click).
 
 ### Blueprints
 
-Get the `SkyWeather Lite` actor (drag it from the level into the Level Blueprint, or use `Get Actor of Class`).
-- **设置试用版天气** (Set Trial Weather): preset + transition seconds (0 = instant).
-- **设置试用版时间** (Set Trial Time): jump to a given hour.
+Get the weather actor (drag it from the level into the Level Blueprint, or use `Get Actor of Class` → `SkyWeatherActor`).
+- **Set Weather Type**: preset + transition seconds (0 = instant).
+- **Set Time Of Day**: jump to a given hour (0–24).
+
+These are the same node names as the full version, so Blueprints keep working after upgrading.
 
 ### Removing the trial
 
@@ -68,6 +105,11 @@ Questions and bug reports: open an [issue](https://github.com/wenbozhao279-code/
 
 ## 中文说明
 
-SkyWeather Lite 免费试用版（UE 5.9 / Win64）：动态昼夜、体积云，晴 / 多云 / 雾 / 雨。
-到 [Releases](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest) 下载 ZIP，解压后把 `SkyWeather` 文件夹放进工程的 `Plugins` 目录，详细步骤见压缩包里的「试用指南」。
+SkyWeather Lite 0.3 免费试用版（UE 5.9 / Win64）：动态昼夜、体积云，晴 / 多云 / 雾 / 雨 / 雪，雨丝雪花粒子和雨声；手动接入材质后，地面会变湿、积雪，天晴后自然变干、融化。
+
+1. 到 [Releases](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest) 下载 ZIP，解压后把 `SkyWeather` 文件夹放进工程的 `Plugins` 目录，启用插件并重启；项目设置里开启 Generate Mesh Distance Fields 并重启。
+2. 工具栏「天气 → 添加天气系统到当前关卡」，再选雨或雪。自己的材质接入方法见压缩包里的 README（拖入 `MF_SW_BasicSurface`）。
+3. 装过 Lite 0.1.0 的，先备份关卡、恢复原天空并移除旧版，再装 0.3。
+
+升级正式版：「天气 → 输入激活码升级正式版」，正式版增加整关卡一键处理、脚印、踩水、雪盖和极端天气等，对比见上方表格。
 国内用户也可以从 B 站视频置顶评论里的夸克 / 百度网盘下载。完整版：https://afdian.com/a/odinstudio
