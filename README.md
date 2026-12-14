@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # SkyWeather Lite — Free Trial
 
 **One Actor. One City. Every Weather.**
@@ -103,13 +105,5 @@ Questions and bug reports: open an [issue](https://github.com/wenbozhao279-code/
 
 ---
 
-## 中文说明
-
-SkyWeather Lite 0.3 免费试用版（UE 5.9 / Win64）：动态昼夜、体积云，晴 / 多云 / 雾 / 雨 / 雪，雨丝雪花粒子和雨声；手动接入材质后，地面会变湿、积雪，天晴后自然变干、融化。
-
-1. 到 [Releases](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest) 下载 ZIP，解压后把 `SkyWeather` 文件夹放进工程的 `Plugins` 目录，启用插件并重启；项目设置里开启 Generate Mesh Distance Fields 并重启。
-2. 工具栏「天气 → 添加天气系统到当前关卡」，再选雨或雪。自己的材质接入方法见压缩包里的 README（拖入 `MF_SW_BasicSurface`）。
-3. 装过 Lite 0.1.0 的，先备份关卡、恢复原天空并移除旧版，再装 0.3。
-
-升级正式版：「天气 → 输入激活码升级正式版」，正式版增加整关卡一键处理、脚印、踩水、雪盖和极端天气等，对比见上方表格。
-国内用户也可以从 B 站视频置顶评论里的夸克 / 百度网盘下载。完整版：https://afdian.com/a/odinstudio
+**中文用户**：完整中文说明见 [README.zh-CN.md](README.zh-CN.md)。
+Full version: https://afdian.com/a/odinstudio
