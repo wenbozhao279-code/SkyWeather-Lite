@@ -8,14 +8,22 @@ This repository hosts the free **Lite** trial build. (No source code here — do
 
 ▶ Video: https://youtu.be/Hjt6B0v14K4
 
-[**Download SkyWeather Lite 0.3 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest)
+[**Download SkyWeather Lite 0.4 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/download/v0.4.0/SkyWeather_Lite_0.4_61469031_Win64.zip)
+
+BuildId `61469031` · SHA-256 `76219c19f79fadc179677a47b301bf44cf982cf853ccf2d70edd22fbfbf616ba`
 
 > ⚠ **The editor UI is currently in Chinese.** This guide lists the English meaning of every menu item you need.
 > English UI is planned — open an issue or comment "English" under the video if you'd like it sooner.
 
+## What's new in 0.4
+
+Rain streaks now adapt to the brightness of the background. This helps reduce glare in shade and keep rain visible against bright scenery. Lite uses the default settings. Pro adds controls for rain streaks, drips and splashes, plus wind and seasonal changes for MW vegetation.
+
+**Updating from Lite 0.3** — Back up your project, then select **天气 → 检查免费版更新** (Check for Lite updates). Once the download finishes, choose **天气 → 保存并重启安装** (Save and restart to install). If you're on 0.1.0, follow the migration instructions below first.
+
 ## What's in Lite
 
-| | Lite 0.3 (free) | Full version |
+| | Lite 0.4 (free) | Full version |
 |---|---|---|
 | Dynamic day/night cycle, time preview in the editor | ✅ | ✅ |
 | Volumetric clouds | ✅ | ✅ (cloud evolution, cirrus, quality presets) |
@@ -39,7 +47,7 @@ This repository hosts the free **Lite** trial build. (No source code here — do
 | Moving storms, tornado, local weather volumes | — | ✅ |
 | Blueprint | Set Time Of Day, Set Weather Type | full API + events (sunrise/sunset, rain/snow started, lightning, timed events…) |
 | `sw.*` console commands | — | ✅ |
-| Download size | ~38 MB | ~316 MB |
+| Download size | ~38 MB | ~317 MB |
 
 Upgrade from inside the editor: **天气 (Weather) → 输入激活码升级正式版 (Enter activation code)**. Materials you hooked up by hand in Lite keep working after the upgrade.
 
@@ -55,7 +63,7 @@ Requirements: **Unreal Engine 5.9, Windows 64-bit**. Other engine versions are n
 
 The package must match your engine's BuildId — use the ZIP built for your UE 5.9 install.
 
-**Upgrading from Lite 0.1.0:** 0.1.0 used a separate module. Back up your levels, run **恢复原天空并移除试用天气** in each level, check old Blueprint references, then remove the old plugin folder before installing 0.3.
+**Upgrading from Lite 0.1.0:** 0.1.0 used a separate module. Back up your levels, run **恢复原天空并移除试用天气** in each level, check old Blueprint references, then remove the old plugin folder before installing 0.4.
 
 ## Quick start
 

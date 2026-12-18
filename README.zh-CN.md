@@ -8,13 +8,21 @@ SkyWeather 是 Odin Studio 制作的 Unreal Engine 5 实时天空与天气系统
 
 ▶ 视频：https://youtu.be/Hjt6B0v14K4（国内用户可看 B 站视频，置顶评论里有夸克 / 百度网盘下载）
 
-[**下载 SkyWeather Lite 0.3（UE 5.9 / Win64）**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/latest)
+[**下载 SkyWeather Lite 0.4（UE 5.9 / Win64）**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/download/v0.4.0/SkyWeather_Lite_0.4_61469031_Win64.zip)
+
+BuildId `61469031` · SHA-256 `76219c19f79fadc179677a47b301bf44cf982cf853ccf2d70edd22fbfbf616ba`
 
 完整版购买：https://afdian.com/a/odinstudio
 
+## 0.4 更新
+
+雨丝会随背景明暗自动调整亮度，减少暗处刺眼的亮线，同时让亮处的雨丝更容易看清。Lite 使用默认参数。Pro 可调节雨丝、滴水和落点水花的亮度，并支持 MW 植被风力和季节联动。
+
+**从 Lite 0.3 升级**　先备份工程，在编辑器中选择 **天气 → 检查免费版更新**。下载完成后选择 **天气 → 保存并重启安装**。从 0.1.0 升级请先按下方安装说明移除旧模块。
+
 ## Lite 包含什么
 
-| | Lite 0.3（免费） | 正式版 |
+| | Lite 0.4（免费） | 正式版 |
 |---|---|---|
 | 动态昼夜，编辑器里预览时间流动 | ✅ | ✅ |
 | 体积云 | ✅ | ✅（云的演变、卷云、画质档位） |
@@ -39,7 +47,7 @@ SkyWeather 是 Odin Studio 制作的 Unreal Engine 5 实时天空与天气系统
 | 夜灯组件（天黑自动开灯） | — | ✅ |
 | 蓝图 | Set Time Of Day、Set Weather Type | 完整函数和事件（日出日落、开始下雨下雪、闪电、定时事件等） |
 | `sw.*` 控制台命令 | — | ✅ |
-| 安装包大小 | 约 38 MB | 约 316 MB |
+| 安装包大小 | 约 38 MB | 约 317 MB |
 
 在编辑器里升级：**天气 → 输入激活码升级正式版**。Lite 里手动接好的材质，升级后仍然有效。
 
@@ -55,7 +63,7 @@ SkyWeather 是 Odin Studio 制作的 Unreal Engine 5 实时天空与天气系统
 
 安装包需要和引擎的 BuildId 匹配，请使用对应你 UE 5.9 安装的 ZIP。
 
-**从 Lite 0.1.0 升级：** 0.1.0 用的是独立模块。请先备份关卡，在每个关卡里执行 **恢复原天空并移除试用天气**，检查旧的蓝图引用，然后删除旧插件文件夹，再安装 0.3。
+**从 Lite 0.1.0 升级：** 0.1.0 用的是独立模块。请先备份关卡，在每个关卡里执行 **恢复原天空并移除试用天气**，检查旧的蓝图引用，然后删除旧插件文件夹，再安装 0.4。
 
 ## 快速上手
 
