@@ -49,7 +49,24 @@ Rain streaks now adapt to the brightness of the background. This helps reduce gl
 | `sw.*` console commands | — | ✅ |
 | Download size | ~38 MB | ~317 MB |
 
-Upgrade from inside the editor: **天气 (Weather) → 输入激活码升级正式版 (Enter activation code)**. Materials you hooked up by hand in Lite keep working after the upgrade.
+## Get the full version
+
+The full version is sold on Afdian: **https://afdian.com/a/odinstudio** (CNY payment via WeChat / Alipay).
+
+| | Personal | Team |
+|---|---|---|
+| Activated machines | 1 | 5 |
+| Early-bird price (until 2027-01-10) | ¥89 | ¥299 |
+| Regular price | ¥129 | ¥399 |
+
+- **Free updates for future versions**, including new UE versions. The editor checks on startup — just click **保存并重启安装** (Save and restart to install).
+- Personal and commercial use. **Packaged games need no activation.**
+- Your activation code is sent by Afdian private message within 24 hours of payment.
+- Works offline for 30 days after activation and renews automatically when online. Moving to a new PC: unbind via **设备授权与换机** (Device license & transfer) in the menu.
+- Currently UE 5.9 / Win64 only — please ask before buying if you use another version.
+- Can't pay with CNY? Open an [issue](https://github.com/wenbozhao279-code/SkyWeather-Lite/issues) and we'll sort it out.
+
+**How to upgrade:** back up your project → **天气 (Weather) → 输入激活码升级正式版 (Enter activation code)** → when the download finishes, **保存并重启安装**. No separate download needed. Materials you hooked up by hand in Lite keep working after the upgrade.
 
 Requirements: **Unreal Engine 5.9, Windows 64-bit**. Other engine versions are not supported yet — tell us which one you use.
 
