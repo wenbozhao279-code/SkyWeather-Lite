@@ -8,22 +8,22 @@ This repository hosts the free **Lite** trial build. (No source code here — do
 
 ▶ Video: https://youtu.be/Hjt6B0v14K4
 
-[**Download SkyWeather Lite 0.6 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/download/v0.6.0/SkyWeather_Lite_0.6_61469031_Win64.zip)
+[**Download SkyWeather Lite 0.7 (UE 5.9 / Win64)**](https://github.com/wenbozhao279-code/SkyWeather-Lite/releases/download/v0.7.0/SkyWeather_Lite_0.7_61469031_Win64.zip)
 
-BuildId `61469031` · SHA-256 `6f54f06f55c08ffc60eab5dfb03920423db5cd2c472a24486a5a08b72433ed50`
+BuildId `61469031` · SHA-256 `df20a55872852e2384ee7cda5f304ee6722d27e5d8558209a8ece055dc029944`
 
 > ⚠ **The editor UI is currently in Chinese.** This guide lists the English meaning of every menu item you need.
 > English UI is planned — open an issue or comment "English" under the video if you'd like it sooner.
 
-## What's new in 0.6
+## What's new in 0.7
 
-Rain mist and blizzard gust particles now use lit translucency with a small ambient fill, so they no longer glow on overcast days. Their edges fade out smoothly, with no visible square borders. The full version also adds more natural wet walls in windy downpours.
+Cloud edges are cleaner: the volumetric clouds now take twice as many samples, so there is less grain around the edges. Cloud shapes stay the same as in 0.6, and clouds cost slightly more GPU time. The full version also adds a sea of clouds you can fly through and part at speed, and makes skeletal trees sway with the weather's wind.
 
-**Updating from Lite 0.5** — Back up your project, then select **天气 → 检查免费版更新** (Check for Lite updates). Once the download finishes, choose **天气 → 保存并重启安装** (Save and restart to install). If you're on 0.1.0, follow the migration instructions below first.
+**Updating from Lite 0.6** — Back up your project, then select **天气 → 检查免费版更新** (Check for Lite updates). Once the download finishes, choose **天气 → 保存并重启安装** (Save and restart to install). If you're on 0.1.0, follow the migration instructions below first.
 
 ## What's in Lite
 
-| | Lite 0.6 (free) | Full version |
+| | Lite 0.7 (free) | Full version |
 |---|---|---|
 | Dynamic day/night cycle, time preview in the editor | ✅ | ✅ |
 | Volumetric clouds | ✅ | ✅ (cloud evolution, cirrus, quality presets) |
@@ -80,7 +80,7 @@ Requirements: **Unreal Engine 5.9, Windows 64-bit**. Other engine versions are n
 
 The package must match your engine's BuildId — use the ZIP built for your UE 5.9 install.
 
-**Upgrading from Lite 0.1.0:** 0.1.0 used a separate module. Back up your levels, run **恢复原天空并移除试用天气** in each level, check old Blueprint references, then remove the old plugin folder before installing 0.6.
+**Upgrading from Lite 0.1.0:** 0.1.0 used a separate module. Back up your levels, run **恢复原天空并移除试用天气** in each level, check old Blueprint references, then remove the old plugin folder before installing 0.7.
 
 ## Quick start
 
